@@ -5,6 +5,504 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PJ PLANET</title>
   <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #050914;
+      --surface: #0e192d;
+      --surface-2: #162542;
+      --border: rgba(255, 255, 255, 0.14);
+      --gold: #f0c24b;
+      --gold-soft: rgba(240, 194, 75, 0.2);
+      --text: #f5f8fc;
+      --muted: #a4b5ce;
+      --danger: #ff6b7a;
+      --ok: #2ecc71;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+    }
+    .screen.active { display: flex; }
+
+    /* ================= PAGE 1: SPLASH (10s) ================= */
+    #screen-splash {
+      position: relative;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 18px 24px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(240, 194, 75, 0.14), transparent 52%),
+        linear-gradient(180deg, #070d1d 0%, #040711 100%);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Decorative books, pens, police, UP police, bank, SSC layer */
+    .deco-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .deco-item {
+      position: absolute;
+      opacity: 0.13;
+      user-select: none;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #dce8ff;
+      border: 1px solid rgba(240, 194, 75, 0.35);
+      border-radius: 10px;
+      padding: 4px 8px;
+      background: rgba(16, 28, 52, 0.55);
+      white-space: nowrap;
+    }
+    .deco-emoji {
+      position: absolute;
+      opacity: 0.15;
+      font-size: 2rem;
+      user-select: none;
+    }
+
+    .splash-top-note {
+      position: relative;
+      z-index: 2;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(10, 18, 34, 0.75);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .splash-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 520px;
+      width: 100%;
+      margin: auto 0;
+    }
+
+    .logo-wrap {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 36px rgba(240, 194, 75, 0.28);
+      background: #0d1a30;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .logo-fallback {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .brand-big {
+      font-size: clamp(2.1rem, 7vw, 3rem);
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+      text-shadow: 0 4px 24px rgba(240, 194, 75, 0.25);
+      margin-bottom: 8px;
+    }
+
+    .greeting {
+      font-size: 0.98rem;
+      color: var(--text);
+      max-width: 420px;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+
+    .exam-blocks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 430px;
+    }
+    .exam-block {
+      background: rgba(15, 27, 49, 0.88);
+      border: 1px solid rgba(240, 194, 75, 0.45);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      color: #fff;
+    }
+
+    .splash-footer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .tagline-bottom {
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .timer-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .skip-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    /* ================= REGISTRATION SCREEN ================= */
+    #screen-register {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top, #12233f, var(--bg) 65%);
+    }
+    .form-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1.5px solid rgba(240, 194, 75, 0.65);
+      border-radius: 20px;
+      padding: 22px 18px;
+    }
+    .form-card h2 { font-size: 1.35rem; color: var(--gold); margin-bottom: 6px; }
+    .form-card .sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 18px; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .req { color: var(--danger); }
+    .opt { color: var(--muted); font-weight: 400; font-size: 0.76rem; }
+
+    .field input, .field select {
+      width: 100%;
+      background: #08101e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--gold); }
+
+    .err-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    .btn-gold {
+      width: 100%;
+      background: var(--gold);
+      color: #070d19;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ================= HOME SCREEN ================= */
+    #screen-home {
+      flex-direction: column;
+      padding: 16px 14px 40px;
+      background: radial-gradient(circle at top, #10203a, var(--bg) 60%);
+    }
+    .home-wrap { width: 100%; max-width: 680px; margin: 0 auto; }
+    .home-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid rgba(240, 194, 75, 0.55);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .home-top h2 { font-size: 1.2rem; }
+    .home-top p { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
+    .reset-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1: SPLASH SCREEN -->
+  <section id="screen-splash" class="screen active">
+    <div class="deco-layer" aria-hidden="true">
+      <div class="deco-emoji" style="top:6%;left:7%;transform:rotate(-14deg);">📚</div>
+      <div class="deco-emoji" style="top:14%;right:8%;transform:rotate(18deg);">✒️</div>
+      <div class="deco-emoji" style="bottom:20%;left:6%;transform:rotate(12deg);">📖</div>
+      <div class="deco-emoji" style="bottom:14%;right:9%;transform:rotate(-16deg);">🖊️</div>
+      <div class="deco-emoji" style="top:46%;left:4%;transform:rotate(-8deg);">🛡️</div>
+      <div class="deco-emoji" style="top:52%;right:4%;transform:rotate(10deg);">🏦</div>
+
+      <div class="deco-item" style="top:9%;left:26%;transform:rotate(-8deg);">SSC</div>
+      <div class="deco-item" style="top:22%;left:11%;transform:rotate(9deg);">BANK</div>
+      <div class="deco-item" style="top:25%;right:12%;transform:rotate(-10deg);">UP POLICE</div>
+      <div class="deco-item" style="top:68%;left:14%;transform:rotate(-7deg);">POLICE</div>
+      <div class="deco-item" style="top:73%;right:16%;transform:rotate(8deg);">RAILWAY</div>
+      <div class="deco-item" style="bottom:8%;left:25%;transform:rotate(5deg);">STATE EXAM</div>
+    </div>
+
+    <div class="splash-top-note">PJ PLANET · Zero-Server Edition</div>
+
+    <div class="splash-center">
+      <div class="logo-wrap">
+        <img src="./icon-192.png" alt="PJ PLANET Logo"
+             onload="this.nextElementSibling.style.display='none'"
+             onerror="this.style.display='none'" />
+        <span class="logo-fallback">PJ</span>
+      </div>
+
+      <h1 class="brand-big">PJ PLANET</h1>
+      <p class="greeting">
+        Namaste Aspirant! Har din ki mehnat, sahi strategy aur consistent practice ke saath apni selection ki taiyari shuru karein.
+      </p>
+
+      <div class="exam-blocks">
+        <div class="exam-block">SSC</div>
+        <div class="exam-block">RAILWAY</div>
+        <div class="exam-block">STATE EXAM</div>
+        <div class="exam-block">BANK</div>
+      </div>
+    </div>
+
+    <div class="splash-footer">
+      <div class="tagline-bottom">TRANSFORMING THINKERS INTO ACHIEVERS</div>
+      <div class="timer-row">
+        <span>Opening in <strong id="countdown">10</strong>s</span>
+        <button class="skip-btn" type="button" onclick="proceedAfterSplash()">Continue Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION SCREEN (FIRST-TIME USERS ONLY) -->
+  <section id="screen-register" class="screen">
+    <form class="form-card" id="register-form" onsubmit="handleRegister(event)" novalidate>
+      <h2>Student Registration</h2>
+      <p class="sub">First-time setup: Name zaroori hai, baaki details optional hain.</p>
+
+      <div class="field">
+        <label for="reg-name">Name <span class="req">*</span></label>
+        <input id="reg-name" type="text" placeholder="Apna poora naam likhein" required />
+      </div>
+
+      <div class="field">
+        <label for="reg-age">Age <span class="opt">(Optional)</span></label>
+        <input id="reg-age" type="number" min="14" max="65" placeholder="e.g. 22" />
+      </div>
+
+      <div class="field">
+        <label for="reg-state">State <span class="opt">(Optional)</span></label>
+        <input id="reg-state" type="text" placeholder="e.g. Uttar Pradesh" />
+      </div>
+
+      <div class="field">
+        <label for="reg-exam">Which Exam Preparation <span class="opt">(Optional)</span></label>
+        <select id="reg-exam">
+          <option value="">Select Exam (Optional)</option>
+          <option value="SSC">SSC</option>
+          <option value="RAILWAY">RAILWAY</option>
+          <option value="STATE EXAM">STATE EXAM</option>
+          <option value="BANK">BANK</option>
+        </select>
+      </div>
+
+      <div class="err-msg" id="reg-error"></div>
+      <button class="btn-gold" type="submit">Submit &amp; Open Home</button>
+    </form>
+  </section>
+
+  <!-- HOME SCREEN -->
+  <section id="screen-home" class="screen">
+    <div class="home-wrap">
+      <div class="home-top">
+        <div>
+          <h2 id="home-welcome">Welcome!</h2>
+          <p id="home-meta">Profile ready</p>
+        </div>
+        <button class="reset-btn" type="button" onclick="resetProfileForTest()">Reset User</button>
+      </div>
+
+      <div class="home-grid">
+        <div class="tile">Current Affairs</div>
+        <div class="tile">Daily Editorials</div>
+        <div class="tile">Vacancy &amp; Syllabus</div>
+        <div class="tile">GS</div>
+        <div class="tile">Mathematics</div>
+        <div class="tile">Reasoning</div>
+        <div class="tile">English</div>
+        <div class="tile">Hindi</div>
+        <div class="tile">PYQ</div>
+        <div class="tile">Join Us</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const PROFILE_KEY = "pj_planet_profile_v1";
+    let remaining = 10;
+    let splashTimer = null;
+    let routed = false;
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function getSavedProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.name ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function renderHome(profile) {
+      document.getElementById("home-welcome").textContent = `Welcome, ${profile.name}!`;
+      const parts = [];
+      if (profile.exam) parts.push(`Target: ${profile.exam}`);
+      if (profile.state) parts.push(profile.state);
+      if (profile.age) parts.push(`Age: ${profile.age}`);
+      document.getElementById("home-meta").textContent =
+        parts.length ? parts.join(" · ") : "Saved Locally on Device";
+    }
+
+    function proceedAfterSplash() {
+      if (routed) return;
+      routed = true;
+      clearInterval(splashTimer);
+
+      const profile = getSavedProfile();
+      if (profile) {
+        renderHome(profile);
+        showScreen("screen-home");
+      } else {
+        showScreen("screen-register");
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const age = document.getElementById("reg-age").value.trim();
+      const state = document.getElementById("reg-state").value.trim();
+      const exam = document.getElementById("reg-exam").value.trim();
+      const errEl = document.getElementById("reg-error");
+
+      if (!name) {
+        errEl.textContent = "Kripya apna Name daalein (mandatory hai).";
+        document.getElementById("reg-name").focus();
+        return;
+      }
+
+      errEl.textContent = "";
+      const profile = { name, age, state, exam, registeredAt: new Date().toISOString() };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      renderHome(profile);
+      showScreen("screen-home");
+    }
+
+    function resetProfileForTest() {
+      localStorage.removeItem(PROFILE_KEY);
+      location.reload();
+    }
+
+    splashTimer = setInterval(() => {
+      remaining -= 1;
+      const el = document.getElementById("countdown");
+      if (el) el.textContent = String(Math.max(remaining, 0));
+      if (remaining <= 0) {
+        proceedAfterSplash();
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PJ PLANET</title>
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0b172a" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KT4J7CSZPZ"></script>
