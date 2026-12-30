@@ -1,12 +1,123 @@
 {
-  "app_name": "PJ PLANET",
-  "version": "1.0.0",
-  "join_us": {
-    "youtube": "https://youtube.com/@pjplanet1610",
-    "telegram": "https://t.me/PJPLANET",
-    "instagram": "https://www.instagram.com/pjplanet1610",
-    "twitter": "https://x.com/PJPlanet1610?t=mywlUdtVVLGdt2f2UMtCzw&s=08",
-    "whatsapp": "https://whatsapp.com/channel/0029VahQu4A3GJOvNs8Sd22E",
-    "owner_bot": "@Contact_PJPLANET_bot"
+  "app": {
+    "name": "PJ PLANET",
+    "tagline": "Study • Prepare • Crack",
+    "logo": "./icon-192.png",
+    "theme_color": "#0b172a",
+    "accent_color": "#d4af37",
+    "last_sync": "30 Dec, 02:40 PM"
+  },
+  "home": {
+    "welcome_banner": {
+      "title": "Welcome back, Aspirant!",
+      "profile_status": "Profile: Complete Setup",
+      "subtitle": "Your Daily Preparation Partner",
+      "badge": "LIVE SYNC ACTIVE"
+    },
+    "update_alert": {
+      "icon": "🚨",
+      "label": "NEW UPDATE:",
+      "message": "Today's Daily Schedule & Editorial Analysis is Live! Tap Refresh to Sync."
+    },
+    "sections": [
+      {
+        "id": "current-affairs",
+        "title": "Current Affairs",
+        "subtitle": "Daily Updates",
+        "badge": "Daily Updates",
+        "icon": "news",
+        "target": "current_affairs"
+      },
+      {
+        "id": "daily-editorials",
+        "title": "Daily Editorials",
+        "subtitle": "The Hindu & IE",
+        "icon": "newspaper",
+        "target": "editorials"
+      },
+      {
+        "id": "vacancy-syllabus",
+        "title": "Vacancy & Syllabus",
+        "subtitle": "Latest Notifications",
+        "icon": "clipboard-alert",
+        "target": "vacancies"
+      },
+      {
+        "id": "gs",
+        "title": "GS (General Studies)",
+        "subtitle": "History, Polity, Geo, Science",
+        "icon": "book-landmark",
+        "target": "gs"
+      },
+      {
+        "id": "mathematics",
+        "title": "Mathematics",
+        "subtitle": "Arithmetic & Advance",
+        "icon": "calculator",
+        "target": "mathematics"
+      },
+      {
+        "id": "reasoning",
+        "title": "Reasoning",
+        "subtitle": "Mental Ability & Tricks",
+        "icon": "puzzle",
+        "target": "reasoning"
+      },
+      {
+        "id": "english",
+        "title": "English",
+        "subtitle": "Grammar & Comprehension",
+        "icon": "book-az",
+        "target": "english"
+      },
+      {
+        "id": "hindi",
+        "title": "Hindi",
+        "subtitle": "व्याकरण एवं साहित्य",
+        "icon": "book-hindi",
+        "target": "hindi"
+      },
+      {
+        "id": "pyq",
+        "title": "Previous Year Papers",
+        "subtitle": "PYQs & Solutions",
+        "icon": "file-clock",
+        "target": "pyq"
+      },
+      {
+        "id": "join-us",
+        "title": "Join Us",
+        "subtitle": "Telegram & Social Media",
+        "icon": "social-group",
+        "target": "join_us"
+      }
+    ],
+    "sync_bar": {
+      "label": "Quick Sync Status:",
+      "status": "100% Up to Date"
+    }
+  },
+  "bottom_nav": {
+    "style": "floating_bubble",
+    "items": [
+      {
+        "id": "home",
+        "label": "Home",
+        "icon": "home",
+        "active": true
+      },
+      {
+        "id": "schedule",
+        "label": "Schedule",
+        "icon": "calendar",
+        "active": false
+      },
+      {
+        "id": "profile",
+        "label": "Profile",
+        "icon": "user",
+        "active": false
+      }
+    ]
   }
 }
