@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.pjplanet.app",
-        "sha256_cert_fingerprints": ["2A:A2:A4:2E:EB:C0:C8:10:19:BE:2A:03:DF:37:9F:BA:97:E7:1D:85:77:42:AF:95:67:EB:CA:3D:85:D5:E9:18"]
-      }
-    }]
