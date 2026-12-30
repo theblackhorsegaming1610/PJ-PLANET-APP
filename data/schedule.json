@@ -1,0 +1,7 @@
+{
+  "exams": [
+    { "id": "up-police-constable", "title": "UP POLICE CONSTABLE", "slots": [] },
+    { "id": "up-police-si", "title": "UP POLICE SUB INSPECTOR", "slots": [] },
+    { "id": "ssc-gd", "title": "SSC GD", "slots": [] }
+  ]
+}
