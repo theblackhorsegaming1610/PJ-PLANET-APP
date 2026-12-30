@@ -4,184 +4,279 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PJ PLANET</title>
-<link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b172a" />
 
-  <!-- Google Analytics 4 (G-XT4J7CSZPZ) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XT4J7CSZPZ"></script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KT4J7CSZPZ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-XT4J7CSZPZ');
+    gtag('config', 'G-KT4J7CSZPZ');
   </script>
 
   <style>
-    :root { --navy:#0b172a; --card:#12233d; --gold:#d4af37; --text:#f3f6fb; --muted:#9fb0c7; }
-    * { box-sizing:border-box; font-family:system-ui,sans-serif; }
-    body { margin:0; background:var(--navy); color:var(--text); padding-bottom:72px; }
-    header { position:sticky; top:0; background:#081120; border-bottom:1px solid var(--gold); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; z-index:10; }
-    .btn { background:var(--gold); color:#081120; border:none; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer; }
-    .drawer { position:fixed; top:0; left:-280px; width:270px; height:100%; background:#0a1526; border-right:2px solid var(--gold); padding:18px; transition:.25s; z-index:30; }
-    .drawer.open { left:0; }
-    .drawer a, .drawer button { display:block; width:100%; text-align:left; background:none; border:none; color:var(--text); padding:10px 4px; border-bottom:1px solid rgba(212,175,55,.2); text-decoration:none; font-size:15px; }
-    main { padding:16px; max-width:900px; margin:auto; }
-    .card { background:var(--card); border:1px solid rgba(212,175,55,.5); border-radius:12px; padding:14px; margin-bottom:12px; }
-    input, select { width:100%; padding:10px; margin:6px 0 12px; border-radius:8px; border:1px solid var(--gold); background:#081120; color:var(--text); }
-    nav.bottom { position:fixed; bottom:0; left:0; right:0; background:#081120; border-top:1px solid var(--gold); display:flex; justify-content:space-around; padding:10px 0; }
-    nav.bottom button { background:none; border:none; color:var(--muted); font-weight:600; }
-    nav.bottom button.active { color:var(--gold); }
-    .muted { color:var(--muted); font-size:13px; }
+    :root {
+      --bg: #07111f;
+      --surface: #0f2238;
+      --surface-2: #132a45;
+      --gold: #d4af37;
+      --text: #f3f6fa;
+      --muted: #9fb2c8;
+      --border: rgba(212, 175, 55, 0.35);
+      --alert-bg: #3b1419;
+      --alert-border: #8b2c36;
+      --ok: #2ecc71;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 104px;
+    }
+    .app { max-width: 520px; margin: 0 auto; padding: 14px 14px 24px; }
+
+    /* Header */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 4px 14px; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 2px solid var(--gold); object-fit: cover; background: #0b172a;
+    }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text); border-radius: 999px; padding: 6px 10px;
+      font-size: 12px; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; line-height: 1.15;
+    }
+    .icon-btn small { font-size: 9px; color: var(--muted); }
+    .circle-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.14);
+      color: var(--text); display: grid; place-items: center; cursor: pointer; position: relative;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #ff4757;
+      position: absolute; top: 5px; right: 6px;
+    }
+
+    /* Welcome Banner */
+    .banner {
+      background: linear-gradient(145deg, #10253d, #0b1829);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px; padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 0 0 1px rgba(212,175,55,0.12) inset;
+    }
+    .banner-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .banner h1 { font-size: 20px; font-weight: 800; }
+    .badge-live {
+      background: rgba(212,175,55,0.16); color: #f5d76e;
+      border: 1px solid rgba(212,175,55,0.5); border-radius: 999px;
+      padding: 4px 10px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .banner-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .banner-sub { color: #c7d6e6; font-size: 13px; margin-top: 10px; }
+
+    /* Alert */
+    .alert {
+      background: var(--alert-bg); border: 1px solid var(--alert-border);
+      border-radius: 12px; padding: 11px 14px; font-size: 13px;
+      line-height: 1.4; margin-bottom: 16px;
+    }
+    .alert strong { color: #ffd166; }
+
+    /* 10-Block Grid */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card {
+      background: var(--surface); border: 1px solid rgba(159, 178, 200, 0.22);
+      border-radius: 16px; padding: 16px 12px; text-align: center;
+      cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .card:active { transform: scale(0.98); border-color: var(--gold); }
+    .card-icon { font-size: 26px; margin-bottom: 8px; }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .card-badge {
+      display: inline-block; margin-top: 6px; padding: 2px 8px;
+      border-radius: 999px; font-size: 10px; font-weight: 700;
+      background: rgba(212,175,55,0.18); color: #f5d76e;
+    }
+
+    /* Sync Strip */
+    .sync-strip {
+      position: fixed; left: 0; right: 0; bottom: 74px;
+      max-width: 520px; margin: 0 auto; padding: 6px 16px;
+      background: rgba(7, 17, 31, 0.94); border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+    }
+    .sync-ok { color: var(--ok); font-weight: 700; }
+
+    /* Floating Bubble Bottom Nav */
+    .bubble-wrap {
+      position: fixed; left: 0; right: 0; bottom: 12px;
+      display: flex; justify-content: center; pointer-events: none; z-index: 20;
+    }
+    .bubble-nav {
+      pointer-events: auto;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(16, 37, 61, 0.96);
+      border: 1px solid rgba(212,175,55,0.45);
+      border-radius: 999px; padding: 6px 10px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+    }
+    .nav-item {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .nav-item.active {
+      background: rgba(212,175,55,0.2); color: #f5d76e;
+      border: 1px solid rgba(212,175,55,0.45);
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <button class="btn" onclick="toggleDrawer()">☰</button>
-      <strong style="color:var(--gold); margin-left:8px;">PJ PLANET</strong>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img id="logoImg" src="./icon-192.png" alt="PJ PLANET" />
+        <div>
+          <div class="brand-title" id="appName">PJ PLANET</div>
+          <div class="brand-sub" id="appTagline">Study • Prepare • Crack</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="refreshBtn" title="Refresh">
+          <span>↻</span>
+          <small id="lastSyncText">30 Dec, 02:40 PM</small>
+        </button>
+        <button class="circle-btn" id="notifBtn" aria-label="Notifications">🔔<span class="dot"></span></button>
+        <button class="circle-btn" id="profileBtn" aria-label="Profile">👤</button>
+      </div>
+    </header>
+
+    <section class="banner">
+      <div class="banner-top">
+        <h1 id="welcomeTitle">Welcome back, Aspirant!</h1>
+        <span class="badge-live" id="liveBadge">⚡ LIVE SYNC ACTIVE</span>
+      </div>
+      <div class="banner-meta" id="profileStatus">Profile: Complete Setup</div>
+      <div class="banner-sub" id="welcomeSub">Your Daily Preparation Partner</div>
+    </section>
+
+    <section class="alert" id="alertBox">
+      🚨 <strong>NEW UPDATE:</strong> Today's Daily Schedule &amp; Editorial Analysis is Live! Tap Refresh to Sync.
+    </section>
+
+    <main class="grid" id="sectionsGrid"></main>
+  </div>
+
+  <div class="sync-strip">
+    <div>↻ Quick Sync Status: <span class="sync-ok" id="syncStatusText">100% Up to Date</span></div>
+    <span class="sync-ok">✓</span>
+  </div>
+
+  <nav class="bubble-wrap" aria-label="Bottom Navigation">
+    <div class="bubble-nav">
+      <button class="nav-item active" data-tab="home"><span>🏠</span><span>Home</span></button>
+      <button class="nav-item" data-tab="schedule"><span>📅</span><span>Schedule</span></button>
+      <button class="nav-item" data-tab="profile"><span>👤</span><span>Profile</span></button>
     </div>
-    <button class="btn" onclick="refreshData(true)">↻ Refresh</button>
-  </header>
-
-  <aside id="drawer" class="drawer">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <strong style="color:var(--gold);">PJ PLANET</strong>
-      <button onclick="toggleDrawer()" style="width:auto;border:none;color:var(--gold);">✕</button>
-    </div>
-    <div id="drawerUser" class="muted" style="margin-bottom:14px;">Guest</div>
-    <button onclick="go('home');toggleDrawer()">Home</button>
-    <button onclick="go('schedule');toggleDrawer()">Daily Schedule</button>
-    <button onclick="go('join');toggleDrawer()">Join Us</button>
-    <button onclick="go('profile');toggleDrawer()">Profile</button>
-    <button onclick="refreshData(true);toggleDrawer()">Manual Refresh</button>
-  </aside>
-
-  <main id="app"></main>
-
-  <nav class="bottom">
-    <button id="tab-home" class="active" onclick="go('home')">Home</button>
-    <button id="tab-schedule" onclick="go('schedule')">Daily Schedule</button>
-    <button id="tab-profile" onclick="go('profile')">Profile</button>
   </nav>
 
   <script>
-    const REPO_RAW = "https://raw.githubusercontent.com/theblackhorsegaming1610/PJ-PLANET-APP/main/data";
-    const CACHE_KEY = "pj_planet_cache_v1";
-    const PROFILE_KEY = "pj_planet_profile_v1";
-    let state = { page: "home", config: null, lastSync: null };
+    const ICON_MAP = {
+      news: "📰",
+      newspaper: "📄",
+      "clipboard-alert": "📋",
+      "book-landmark": "🏛️",
+      calculator: "🧮",
+      puzzle: "🧩",
+      "book-az": "📘",
+      "book-hindi": "📕",
+      "file-clock": "🕒",
+      "social-group": "📣"
+    };
 
-    function toggleDrawer(){ document.getElementById("drawer").classList.toggle("open"); }
+    const savedProfile = localStorage.getItem("pj_profile_name");
 
-    function getProfile(){
-      try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); } catch { return {}; }
-    }
-
-    function updateDrawerUser(){
-      const p = getProfile();
-      document.getElementById("drawerUser").textContent = p.name ? `${p.name} • ${p.status || "Beginner"}` : "Name required in Profile";
-    }
-
-    async function refreshData(showToast=false){
+    async function loadConfig(forceToast = false) {
       try {
-        const res = await fetch(`${REPO_RAW}/config.json?t=${Date.now()}`);
-        if(!res.ok) throw new Error("Fetch failed");
-        const config = await res.json();
-        const payload = { config, lastSync: new Date().toLocaleString() };
-        localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
-        state.config = config; state.lastSync = payload.lastSync;
-        if(showToast) alert("Data refreshed & cached offline!");
-      } catch {
-        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-        if(cached){ state.config = cached.config; state.lastSync = cached.lastSync + " (Offline)"; }
-        if(showToast) alert("Offline mode: showing cached data.");
+        const res = await fetch(`./data/config.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Config fetch failed");
+        const cfg = await res.json();
+
+        document.getElementById("appName").textContent = cfg.app?.name || "PJ PLANET";
+        document.getElementById("appTagline").textContent = cfg.app?.tagline || "Study • Prepare • Crack";
+        if (cfg.app?.logo) document.getElementById("logoImg").src = cfg.app.logo;
+        if (cfg.app?.last_sync) document.getElementById("lastSyncText").textContent = cfg.app.last_sync;
+
+        const w = cfg.home?.welcome_banner || {};
+        document.getElementById("welcomeTitle").textContent =
+          savedProfile ? `Welcome back, ${savedProfile}!` : (w.title || "Welcome back, Aspirant!");
+        document.getElementById("profileStatus").textContent = w.profile_status || "Profile: Complete Setup";
+        document.getElementById("welcomeSub").textContent = w.subtitle || "Your Daily Preparation Partner";
+        document.getElementById("liveBadge").textContent = `⚡ ${w.badge || "LIVE SYNC ACTIVE"}`;
+
+        const a = cfg.home?.update_alert || {};
+        document.getElementById("alertBox").innerHTML =
+          `${a.icon || "🚨"} <strong>${a.label || "NEW UPDATE:"}</strong> ${a.message || ""}`;
+
+        const sync = cfg.home?.sync_bar || {};
+        document.getElementById("syncStatusText").textContent = sync.status || "100% Up to Date";
+
+        const grid = document.getElementById("sectionsGrid");
+        grid.innerHTML = "";
+        (cfg.home?.sections || []).forEach((sec) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="card-icon">${ICON_MAP[sec.icon] || "📌"}</div>
+            <div class="card-title">${sec.title}</div>
+            <div class="card-sub">${sec.subtitle || ""}</div>
+            ${sec.badge ? `<span class="card-badge">${sec.badge}</span>` : ""}
+          `;
+          card.onclick = () => {
+            if (typeof gtag === "function") gtag("event", "open_section", { section: sec.target || sec.id });
+            alert(`${sec.title}\n${sec.subtitle || ""}`);
+          };
+          grid.appendChild(card);
+        });
+
+        if (forceToast) {
+          document.getElementById("lastSyncText").textContent =
+            new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+      } catch (e) {
+        document.getElementById("syncStatusText").textContent = "Offline / Cache";
       }
-      render();
     }
 
-    function go(page){
-      state.page = page;
-      ["home","schedule","profile"].forEach(t=>{
-        const el = document.getElementById("tab-"+t);
-        if(el) el.classList.toggle("active", t===page);
+    document.getElementById("refreshBtn").addEventListener("click", () => loadConfig(true));
+    document.getElementById("profileBtn").addEventListener("click", () => {
+      const name = prompt("Apna naam likho (local profile):", savedProfile || "");
+      if (name !== null) {
+        localStorage.setItem("pj_profile_name", name.trim());
+        location.reload();
+      }
+    });
+
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
       });
-      if(typeof gtag === "function") gtag("event", "page_view", { page_title: page });
-      render();
-    }
+    });
 
-    function saveProfile(e){
-      e.preventDefault();
-      const name = document.getElementById("p_name").value.trim();
-      if(!name) return alert("Name mandatory hai.");
-      const profile = {
-        name,
-        age: document.getElementById("p_age").value.trim(),
-        city: document.getElementById("p_city").value.trim(),
-        exam: document.getElementById("p_exam").value.trim(),
-        hours: document.getElementById("p_hours").value.trim(),
-        status: document.getElementById("p_status").value
-      };
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-      updateDrawerUser();
-      alert("Profile saved locally!");
-    }
-
-    function render(){
-      updateDrawerUser();
-      const app = document.getElementById("app");
-      const p = getProfile();
-      const j = (state.config && state.config.join_us) || {};
-
-      if(state.page === "home"){
-        app.innerHTML = `
-          <div class="card">
-            <h2 style="margin:0 0 6px;color:var(--gold);">Namaste, ${p.name || "Aspirant"}!</h2>
-            <div class="muted">Last Sync: ${state.lastSync || "Not synced yet"}</div>
-          </div>
-          <div class="card"><strong>Sections</strong><p class="muted">Current Affairs, Editorials, Vacancies, GS, Maths, Reasoning, English, Hindi, PYQs</p></div>
-          <div class="card"><button class="btn" onclick="go('join')">Open Join Us Links</button></div>
-        `;
-      } else if(state.page === "schedule"){
-        app.innerHTML = `
-          <div class="card"><h3>UP POLICE CONSTABLE</h3><p class="muted">JSON slot ready in data/schedule.json</p></div>
-          <div class="card"><h3>UP POLICE SUB INSPECTOR</h3><p class="muted">JSON slot ready in data/schedule.json</p></div>
-          <div class="card"><h3>SSC GD</h3><p class="muted">JSON slot ready in data/schedule.json</p></div>
-        `;
-      } else if(state.page === "join"){
-        app.innerHTML = `
-          <div class="card"><h3>Join Us</h3>
-            <p>YouTube: <a style="color:var(--gold)" href="${j.youtube || "#"}" target="_blank">${j.youtube || "@pjplanet1610"}</a></p>
-            <p>Telegram: <a style="color:var(--gold)" href="${j.telegram || "#"}" target="_blank">${j.telegram || "t.me/PJPLANET"}</a></p>
-            <p>Instagram: <a style="color:var(--gold)" href="${j.instagram || "#"}" target="_blank">${j.instagram || "@pjplanet1610"}</a></p>
-            <p>Twitter (X): <a style="color:var(--gold)" href="${j.twitter || "#"}" target="_blank">${j.twitter || "@PJPlanet1610"}</a></p>
-            <p>WhatsApp: <a style="color:var(--gold)" href="${j.whatsapp || "#"}" target="_blank">Channel</a></p>
-            <p>Owner Contact: ${j.owner_bot || "@Contact_PJPLANET_bot"}</p>
-          </div>
-        `;
-      } else {
-        app.innerHTML = `
-          <form class="card" onsubmit="saveProfile(event)">
-            <h3 style="margin-top:0;color:var(--gold);">Profile (Local Only)</h3>
-            <label>Name * (Mandatory)</label><input id="p_name" value="${p.name || ""}" required />
-            <label>Age (Optional)</label><input id="p_age" value="${p.age || ""}" />
-            <label>City (Optional)</label><input id="p_city" value="${p.city || ""}" />
-            <label>Exam Preparation (Optional)</label><input id="p_exam" value="${p.exam || ""}" />
-            <label>Daily Study Hours (Optional)</label><input id="p_hours" value="${p.hours || ""}" />
-            <label>Status (Optional)</label>
-            <select id="p_status">
-              <option ${p.status==="Beginner"?"selected":""}>Beginner</option>
-              <option ${p.status==="Selected"?"selected":""}>Selected</option>
-            </select>
-            <button class="btn" type="submit">Save Profile</button>
-          </form>
-        `;
-      }
-    }
-
-    (function init(){
-      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-      if(cached){ state.config = cached.config; state.lastSync = cached.lastSync; }
-      render();
-      refreshData(false);
-    })();
+    loadConfig();
   </script>
 </body>
 </html>
