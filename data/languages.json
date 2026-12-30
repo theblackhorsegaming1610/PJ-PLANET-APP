@@ -1,0 +1,11 @@
+{
+  "english": {
+    "grammar": { "pdfs": [], "quizzes": [] },
+    "vocabulary": { "pdfs": [], "quizzes": [] }
+  },
+  "hindi": {
+    "vyakaran": { "pdfs": [], "quizzes": [] },
+    "shabdavali": { "pdfs": [], "quizzes": [] },
+    "apathit-gadyansh": { "pdfs": [], "quizzes": [] }
+  }
+}
