@@ -7,7 +7,6 @@
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0b172a" />
 
-  <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KT4J7CSZPZ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -20,11 +19,9 @@
     :root {
       --bg: #07111f;
       --surface: #0f2238;
-      --surface-2: #132a45;
       --gold: #d4af37;
       --text: #f3f6fa;
       --muted: #9fb2c8;
-      --border: rgba(212, 175, 55, 0.35);
       --alert-bg: #3b1419;
       --alert-border: #8b2c36;
       --ok: #2ecc71;
@@ -34,30 +31,27 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 104px;
+      padding-bottom: 148px;
     }
-    .app { max-width: 520px; margin: 0 auto; padding: 14px 14px 24px; }
+    .app { max-width: 520px; margin: 0 auto; padding: 14px 14px 20px; }
 
-    /* Header */
     .header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 4px 14px; gap: 10px;
+      padding: 6px 2px 14px; gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand img {
-      width: 46px; height: 46px; border-radius: 50%;
-      border: 2px solid var(--gold); object-fit: cover; background: #0b172a;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid var(--gold); object-fit: cover; flex-shrink: 0;
     }
-    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .icon-btn {
-      background: var(--surface); border: 1px solid rgba(255,255,255,0.12);
-      color: var(--text); border-radius: 999px; padding: 6px 10px;
-      font-size: 12px; cursor: pointer; display: flex; flex-direction: column;
-      align-items: center; line-height: 1.15;
+    .brand-title { font-size: 18px; font-weight: 800; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .sync-pill {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.14);
+      color: var(--text); border-radius: 999px; padding: 5px 9px;
+      font-size: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center;
     }
-    .icon-btn small { font-size: 9px; color: var(--muted); }
     .circle-btn {
       width: 34px; height: 34px; border-radius: 50%;
       background: var(--surface); border: 1px solid rgba(255,255,255,0.14);
@@ -68,77 +62,106 @@
       position: absolute; top: 5px; right: 6px;
     }
 
-    /* Welcome Banner */
     .banner {
       background: linear-gradient(145deg, #10253d, #0b1829);
-      border: 1.5px solid var(--gold);
-      border-radius: 16px; padding: 16px; margin-bottom: 12px;
-      box-shadow: 0 0 0 1px rgba(212,175,55,0.12) inset;
+      border: 1.5px solid var(--gold); border-radius: 16px;
+      padding: 15px; margin-bottom: 12px;
     }
     .banner-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .banner h1 { font-size: 20px; font-weight: 800; }
+    .banner h1 { font-size: 19px; font-weight: 800; }
     .badge-live {
       background: rgba(212,175,55,0.16); color: #f5d76e;
       border: 1px solid rgba(212,175,55,0.5); border-radius: 999px;
-      padding: 4px 10px; font-size: 11px; font-weight: 700; white-space: nowrap;
+      padding: 4px 9px; font-size: 10px; font-weight: 700; white-space: nowrap;
     }
-    .banner-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
-    .banner-sub { color: #c7d6e6; font-size: 13px; margin-top: 10px; }
+    .banner-meta { color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .banner-sub { color: #c7d6e6; font-size: 13px; margin-top: 8px; }
 
-    /* Alert */
     .alert {
       background: var(--alert-bg); border: 1px solid var(--alert-border);
-      border-radius: 12px; padding: 11px 14px; font-size: 13px;
-      line-height: 1.4; margin-bottom: 16px;
+      border-radius: 12px; padding: 11px 13px; font-size: 12.5px;
+      line-height: 1.4; margin-bottom: 14px;
     }
     .alert strong { color: #ffd166; }
 
-    /* 10-Block Grid */
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .card {
       background: var(--surface); border: 1px solid rgba(159, 178, 200, 0.22);
-      border-radius: 16px; padding: 16px 12px; text-align: center;
-      cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
+      border-radius: 16px; padding: 15px 11px; text-align: center; cursor: pointer;
     }
     .card:active { transform: scale(0.98); border-color: var(--gold); }
-    .card-icon { font-size: 26px; margin-bottom: 8px; }
-    .card-title { font-size: 15px; font-weight: 700; }
-    .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .card-icon { font-size: 24px; margin-bottom: 7px; }
+    .card-title { font-size: 14px; font-weight: 700; }
+    .card-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
     .card-badge {
       display: inline-block; margin-top: 6px; padding: 2px 8px;
       border-radius: 999px; font-size: 10px; font-weight: 700;
       background: rgba(212,175,55,0.18); color: #f5d76e;
     }
 
-    /* Sync Strip */
-    .sync-strip {
-      position: fixed; left: 0; right: 0; bottom: 74px;
-      max-width: 520px; margin: 0 auto; padding: 6px 16px;
-      background: rgba(7, 17, 31, 0.94); border-top: 1px solid rgba(255,255,255,0.08);
-      display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .box {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    }
+    .box h2 { font-size: 17px; margin-bottom: 8px; color: #f5d76e; }
+    .box p { font-size: 13.5px; color: #dce7f3; line-height: 1.5; margin-bottom: 10px; }
+    .btn-gold {
+      background: var(--gold); color: #07111f; border: 0; border-radius: 10px;
+      padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .input {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.18); background: #07111f;
+      color: var(--text); margin: 8px 0 12px; font-size: 14px;
+    }
+
+    /* Native-like Sheet / Modal */
+    .sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      display: none; align-items: flex-end; justify-content: center; z-index: 40;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%; max-width: 520px; background: #0e2036;
+      border-top-left-radius: 22px; border-top-right-radius: 22px;
+      border-top: 1.5px solid var(--gold); padding: 18px 16px 28px;
+      max-height: 82vh; overflow-y: auto;
+    }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .sheet-close {
+      background: rgba(255,255,255,0.1); color: var(--text); border: 0;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+    }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: linear-gradient(to top, #07111f 72%, rgba(7,17,31,0));
+      padding: 8px 12px 14px;
+    }
+    .sync-line {
+      max-width: 520px; margin: 0 auto 8px; padding: 4px 10px;
+      display: flex; justify-content: space-between; font-size: 11.5px;
+      background: rgba(15,34,56,0.92); border-radius: 10px;
     }
     .sync-ok { color: var(--ok); font-weight: 700; }
-
-    /* Floating Bubble Bottom Nav */
-    .bubble-wrap {
-      position: fixed; left: 0; right: 0; bottom: 12px;
-      display: flex; justify-content: center; pointer-events: none; z-index: 20;
-    }
     .bubble-nav {
-      pointer-events: auto;
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(16, 37, 61, 0.96);
+      max-width: 390px; margin: 0 auto;
+      display: flex; justify-content: space-around; align-items: center;
+      background: rgba(16, 37, 61, 0.98);
       border: 1px solid rgba(212,175,55,0.45);
-      border-radius: 999px; padding: 6px 10px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+      border-radius: 999px; padding: 6px 8px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.6);
     }
     .nav-item {
       border: 0; background: transparent; color: var(--muted);
-      padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      padding: 7px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
     .nav-item.active {
-      background: rgba(212,175,55,0.2); color: #f5d76e;
+      background: rgba(212,175,55,0.22); color: #f5d76e;
       border: 1px solid rgba(212,175,55,0.45);
     }
   </style>
@@ -154,64 +177,110 @@
         </div>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" id="refreshBtn" title="Refresh">
+        <button class="sync-pill" id="refreshBtn">
           <span>↻</span>
-          <small id="lastSyncText">30 Dec, 02:40 PM</small>
+          <span id="lastSyncText">30 Dec, 02:40 PM</span>
         </button>
-        <button class="circle-btn" id="notifBtn" aria-label="Notifications">🔔<span class="dot"></span></button>
-        <button class="circle-btn" id="profileBtn" aria-label="Profile">👤</button>
+        <button class="circle-btn" id="notifBtn" aria-label="Updates">🔔<span class="dot"></span></button>
+        <button class="circle-btn" id="topProfileBtn" aria-label="Profile">👤</button>
       </div>
     </header>
 
-    <section class="banner">
-      <div class="banner-top">
-        <h1 id="welcomeTitle">Welcome back, Aspirant!</h1>
-        <span class="badge-live" id="liveBadge">⚡ LIVE SYNC ACTIVE</span>
+    <section class="panel active" id="panel-home">
+      <div class="banner">
+        <div class="banner-top">
+          <h1 id="welcomeTitle">Welcome back, Aspirant!</h1>
+          <span class="badge-live" id="liveBadge">⚡ LIVE SYNC ACTIVE</span>
+        </div>
+        <div class="banner-meta" id="profileStatus">Profile: Complete Setup</div>
+        <div class="banner-sub" id="welcomeSub">Your Daily Preparation Partner</div>
       </div>
-      <div class="banner-meta" id="profileStatus">Profile: Complete Setup</div>
-      <div class="banner-sub" id="welcomeSub">Your Daily Preparation Partner</div>
+
+      <div class="alert" id="alertBox">
+        🚨 <strong>NEW UPDATE:</strong> Today's Daily Schedule &amp; Editorial Analysis is Live! Tap Refresh to Sync.
+      </div>
+
+      <main class="grid" id="sectionsGrid"></main>
     </section>
 
-    <section class="alert" id="alertBox">
-      🚨 <strong>NEW UPDATE:</strong> Today's Daily Schedule &amp; Editorial Analysis is Live! Tap Refresh to Sync.
+    <section class="panel" id="panel-schedule">
+      <div class="box">
+        <h2>Daily Schedule</h2>
+        <p>08:00 AM — Daily Current Affairs</p>
+        <p>11:00 AM — GS (General Studies)</p>
+        <p>03:00 PM — Reasoning &amp; Maths Practice</p>
+        <button class="btn-gold" onclick="loadConfig(true)">Sync Latest Schedule</button>
+      </div>
     </section>
 
-    <main class="grid" id="sectionsGrid"></main>
+    <section class="panel" id="panel-profile">
+      <div class="box">
+        <h2>Local Aspirant Profile</h2>
+        <p>Yeh naam sirf tumhare phone/tablet mein save hota hai (zero server cost).</p>
+        <input class="input" id="profileInput" placeholder="Apna naam likho" />
+        <button class="btn-gold" id="saveProfileBtn">Save Profile</button>
+      </div>
+    </section>
   </div>
 
-  <div class="sync-strip">
-    <div>↻ Quick Sync Status: <span class="sync-ok" id="syncStatusText">100% Up to Date</span></div>
-    <span class="sync-ok">✓</span>
+  <div class="sheet-backdrop" id="sheetBackdrop">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="sheetTitle" style="font-size:18px;color:#f5d76e;">Section</h2>
+        <button class="sheet-close" id="closeSheetBtn">Close</button>
+      </div>
+      <p id="sheetSub" style="color:#9fb2c8;font-size:13px;margin-bottom:12px;"></p>
+      <div id="sheetBody" style="font-size:14px;line-height:1.6;"></div>
+    </div>
   </div>
 
-  <nav class="bubble-wrap" aria-label="Bottom Navigation">
-    <div class="bubble-nav">
+  <div class="bottom-dock">
+    <div class="sync-line">
+      <div>↻ Quick Sync Status: <span class="sync-ok" id="syncStatusText">100% Up to Date</span></div>
+      <span class="sync-ok">✓</span>
+    </div>
+    <nav class="bubble-nav" aria-label="Bottom Navigation">
       <button class="nav-item active" data-tab="home"><span>🏠</span><span>Home</span></button>
       <button class="nav-item" data-tab="schedule"><span>📅</span><span>Schedule</span></button>
       <button class="nav-item" data-tab="profile"><span>👤</span><span>Profile</span></button>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
   <script>
     const ICON_MAP = {
-      news: "📰",
-      newspaper: "📄",
-      "clipboard-alert": "📋",
-      "book-landmark": "🏛️",
-      calculator: "🧮",
-      puzzle: "🧩",
-      "book-az": "📘",
-      "book-hindi": "📕",
-      "file-clock": "🕒",
-      "social-group": "📣"
+      news: "📰", newspaper: "📄", "clipboard-alert": "📋", "book-landmark": "🏛️",
+      calculator: "🧮", puzzle: "🧩", "book-az": "📘", "book-hindi": "📕",
+      "file-clock": "🕒", "social-group": "📣"
     };
 
-    const savedProfile = localStorage.getItem("pj_profile_name");
+    function switchTab(tab) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`panel-${tab}`).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (typeof gtag === "function") gtag("event", "tab_switch", { tab });
+    }
 
-    async function loadConfig(forceToast = false) {
+    function openSheet(title, sub, bodyHtml) {
+      document.getElementById("sheetTitle").textContent = title;
+      document.getElementById("sheetSub").textContent = sub || "";
+      document.getElementById("sheetBody").innerHTML = bodyHtml;
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+
+    function applyProfileName() {
+      const saved = (localStorage.getItem("pj_profile_name") || "").trim();
+      const input = document.getElementById("profileInput");
+      if (input) input.value = saved;
+      if (saved) {
+        document.getElementById("welcomeTitle").textContent = `Welcome back, ${saved}!`;
+        document.getElementById("profileStatus").textContent = "Profile: Saved Locally";
+      }
+    }
+
+    async function loadConfig(showFeedback = false) {
       try {
         const res = await fetch(`./data/config.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("Config fetch failed");
+        if (!res.ok) throw new Error("fetch failed");
         const cfg = await res.json();
 
         document.getElementById("appName").textContent = cfg.app?.name || "PJ PLANET";
@@ -220,8 +289,7 @@
         if (cfg.app?.last_sync) document.getElementById("lastSyncText").textContent = cfg.app.last_sync;
 
         const w = cfg.home?.welcome_banner || {};
-        document.getElementById("welcomeTitle").textContent =
-          savedProfile ? `Welcome back, ${savedProfile}!` : (w.title || "Welcome back, Aspirant!");
+        document.getElementById("welcomeTitle").textContent = w.title || "Welcome back, Aspirant!";
         document.getElementById("profileStatus").textContent = w.profile_status || "Profile: Complete Setup";
         document.getElementById("welcomeSub").textContent = w.subtitle || "Your Daily Preparation Partner";
         document.getElementById("liveBadge").textContent = `⚡ ${w.badge || "LIVE SYNC ACTIVE"}`;
@@ -230,8 +298,7 @@
         document.getElementById("alertBox").innerHTML =
           `${a.icon || "🚨"} <strong>${a.label || "NEW UPDATE:"}</strong> ${a.message || ""}`;
 
-        const sync = cfg.home?.sync_bar || {};
-        document.getElementById("syncStatusText").textContent = sync.status || "100% Up to Date";
+        document.getElementById("syncStatusText").textContent = cfg.home?.sync_bar?.status || "100% Up to Date";
 
         const grid = document.getElementById("sectionsGrid");
         grid.innerHTML = "";
@@ -246,35 +313,41 @@
           `;
           card.onclick = () => {
             if (typeof gtag === "function") gtag("event", "open_section", { section: sec.target || sec.id });
-            alert(`${sec.title}\n${sec.subtitle || ""}`);
+            openSheet(
+              sec.title,
+              sec.subtitle || "",
+              `<p>GitHub JSON se <strong>${sec.title}</strong> ka content yahan load hoga. Aaj ka naya data add karne ke liye <code>data/config.json</code> ya section JSON update karo.</p>`
+            );
           };
           grid.appendChild(card);
         });
 
-        if (forceToast) {
+        applyProfileName();
+        if (showFeedback) {
           document.getElementById("lastSyncText").textContent =
             new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         }
       } catch (e) {
         document.getElementById("syncStatusText").textContent = "Offline / Cache";
+        applyProfileName();
       }
     }
 
-    document.getElementById("refreshBtn").addEventListener("click", () => loadConfig(true));
-    document.getElementById("profileBtn").addEventListener("click", () => {
-      const name = prompt("Apna naam likho (local profile):", savedProfile || "");
-      if (name !== null) {
-        localStorage.setItem("pj_profile_name", name.trim());
-        location.reload();
-      }
-    });
-
-    document.querySelectorAll(".nav-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-      });
-    });
+    document.getElementById("refreshBtn").onclick = () => loadConfig(true);
+    document.getElementById("notifBtn").onclick = () =>
+      openSheet("Latest Updates", "Live Sync", "<p>Today's Daily Schedule &amp; Editorial Analysis is Live! Tap Refresh to Sync.</p>");
+    document.getElementById("topProfileBtn").onclick = () => switchTab("profile");
+    document.getElementById("closeSheetBtn").onclick = () => document.getElementById("sheetBackdrop").classList.remove("open");
+    document.getElementById("sheetBackdrop").onclick = (e) => {
+      if (e.target.id === "sheetBackdrop") e.currentTarget.classList.remove("open");
+    };
+    document.getElementById("saveProfileBtn").onclick = () => {
+      const val = document.getElementById("profileInput").value.trim();
+      localStorage.setItem("pj_profile_name", val);
+      applyProfileName();
+      switchTab("home");
+    };
+    document.querySelectorAll(".nav-item").forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
 
     loadConfig();
   </script>
