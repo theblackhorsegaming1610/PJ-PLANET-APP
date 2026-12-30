@@ -1,0 +1,7 @@
+{
+  "chapters": [
+    { "id": "number-system", "title": "Number System", "hindi": "संख्या पद्धति", "pdfs": [], "quizzes": [] },
+    { "id": "hcf-lcm", "title": "HCF & LCM", "hindi": "महत्तम समापवर्तक एवं लघुत्तम समापवर्त्य", "pdfs": [], "quizzes": [] },
+    { "id": "probability", "title": "Probability", "hindi": "प्रायिकता", "pdfs": [], "quizzes": [] }
+  ]
+}
