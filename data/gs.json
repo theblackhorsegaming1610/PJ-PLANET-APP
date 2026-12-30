@@ -1,0 +1,12 @@
+{
+  "subjects": [
+    { "id": "history", "title": "History", "hindi": "इतिहास", "pdfs": [], "quizzes": [] },
+    { "id": "geography", "title": "Geography", "hindi": "भूगोल", "pdfs": [], "quizzes": [] },
+    { "id": "polity", "title": "Polity", "hindi": "राजव्यवस्था", "pdfs": [], "quizzes": [] },
+    { "id": "economics", "title": "Economics", "hindi": "अर्थशास्त्र", "pdfs": [], "quizzes": [] },
+    { "id": "static-gk", "title": "Static GK", "hindi": "विविध ज्ञान", "pdfs": [], "quizzes": [] },
+    { "id": "physics", "title": "Physics", "hindi": "भौतिक विज्ञान", "pdfs": [], "quizzes": [] },
+    { "id": "chemistry", "title": "Chemistry", "hindi": "रसायन विज्ञान", "pdfs": [], "quizzes": [] },
+    { "id": "biology", "title": "Biology", "hindi": "जीव विज्ञान", "pdfs": [], "quizzes": [] }
+  ]
+}
