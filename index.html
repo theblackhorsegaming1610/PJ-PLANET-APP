@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PJ PLANET</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0b172a" />
+  <meta name="theme-color" content="#f5f3ea" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KT4J7CSZPZ"></script>
   <script>
@@ -20,6 +20,7 @@
       --bg: #07111f;
       --surface: #0f2238;
       --gold: #d4af37;
+      --gold-bright: #f0c24b;
       --text: #f3f6fa;
       --muted: #9fb2c8;
       --alert-bg: #3b1419;
@@ -35,109 +36,134 @@
       overflow-x: hidden;
     }
 
-    /* ================= SCREEN SWITCHER ================= */
     .screen { display: none; min-height: 100vh; width: 100%; }
     .screen.active { display: flex; }
 
-    /* ================= PAGE 1: SPLASH (10s) ================= */
+    /* ================= CLEAN SPLASH (LIKE VIDEOS) ================= */
     #screen-splash {
+      background: #f5f3ea;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
       position: relative;
+      transition: opacity 0.35s ease;
+    }
+    .splash-logo-ring {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 3px solid #141820;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      transform: scale(0.88);
+      opacity: 0;
+      animation: logoPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .splash-fallback {
+      font-size: 40px;
+      font-weight: 900;
+      color: #0b1320;
+      letter-spacing: 1px;
+    }
+    .splash-brand {
+      margin-top: 16px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      color: #0b1320;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.35s forwards;
+    }
+    .splash-tag {
+      position: absolute;
+      bottom: 28px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #46505e;
+      text-transform: uppercase;
+    }
+    @keyframes logoPop {
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; }
+    }
+
+    /* ================= REGISTRATION (VIDEO 1 STYLE) ================= */
+    #screen-register {
+      background: #090b0f;
       flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      padding: 28px 18px 24px;
-      background:
-        radial-gradient(circle at 50% 34%, rgba(212, 175, 55, 0.14), transparent 54%),
-        linear-gradient(180deg, #070d1d 0%, #040711 100%);
+      padding: 44px 20px 26px;
+    }
+    .reg-wrap {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .reg-logo {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 2px solid rgba(240, 194, 75, 0.65);
+      margin: 0 auto 26px;
       overflow: hidden;
-      text-align: center;
+      display: grid;
+      place-items: center;
     }
-    .deco-layer {
-      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
-    }
-    .deco-item {
-      position: absolute; opacity: 0.14; user-select: none;
-      font-weight: 800; letter-spacing: 0.6px; color: #dce8ff;
-      border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 10px;
-      padding: 4px 8px; background: rgba(16, 28, 52, 0.55); white-space: nowrap;
-      font-size: 12px;
-    }
-    .deco-emoji {
-      position: absolute; opacity: 0.16; font-size: 2rem; user-select: none;
-    }
-    .splash-top-note {
-      position: relative; z-index: 2; font-size: 11px; color: var(--muted);
-      background: rgba(10, 18, 34, 0.78); border: 1px solid rgba(255,255,255,0.14);
-      padding: 5px 12px; border-radius: 999px;
-    }
-    .splash-center {
-      position: relative; z-index: 2; display: flex; flex-direction: column;
-      align-items: center; max-width: 500px; width: 100%; margin: auto 0;
-    }
-    .logo-wrap {
-      width: 138px; height: 138px; border-radius: 50%;
-      border: 3px solid var(--gold);
-      box-shadow: 0 0 36px rgba(212, 175, 55, 0.3);
-      background: #0d1a30; display: grid; place-items: center;
-      overflow: hidden; margin-bottom: 16px;
-    }
-    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .logo-fallback { font-size: 36px; font-weight: 900; color: var(--gold); }
-    .brand-big {
-      font-size: clamp(32px, 8vw, 46px); font-weight: 900; letter-spacing: 1.8px;
-      color: var(--gold); text-shadow: 0 4px 24px rgba(212, 175, 55, 0.25);
-      margin-bottom: 8px;
-    }
-    .greeting {
-      font-size: 15px; color: var(--text); max-width: 400px;
-      line-height: 1.45; margin-bottom: 22px;
-    }
-    .exam-blocks {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 10px; width: 100%; max-width: 400px;
-    }
-    .exam-block {
-      background: rgba(15, 34, 56, 0.9);
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      border-radius: 14px; padding: 12px 10px;
-      font-weight: 800; font-size: 14px; letter-spacing: 0.8px; color: #fff;
-    }
-    .splash-footer {
-      position: relative; z-index: 2; display: flex; flex-direction: column;
-      align-items: center; gap: 8px;
-    }
-    .tagline-bottom {
-      font-size: 13px; font-weight: 800; letter-spacing: 1.3px;
-      color: var(--gold); text-transform: uppercase;
-    }
-    .timer-row {
-      display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted);
-    }
-    .skip-btn {
-      background: transparent; color: var(--text);
-      border: 1px solid rgba(255,255,255,0.22); border-radius: 8px;
-      padding: 4px 10px; font-size: 11.5px; cursor: pointer;
-    }
+    .reg-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .reg-title { font-size: 30px; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+    .reg-sub { font-size: 14px; color: #a7b0be; margin-bottom: 22px; }
 
-    /* ================= REGISTRATION (FIRST-TIME ONLY) ================= */
-    #screen-register {
-      flex-direction: column; justify-content: center; align-items: center;
-      padding: 24px 16px;
-      background: radial-gradient(circle at top, #12233f, var(--bg) 65%);
-    }
-    .form-card {
-      width: 100%; max-width: 460px; background: var(--surface);
-      border: 1.5px solid var(--gold); border-radius: 20px; padding: 22px 18px;
-    }
-    .form-card h2 { font-size: 21px; color: #f5d76e; margin-bottom: 6px; }
-    .form-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .field label { display: block; font-size: 12.5px; color: #cfd6e2; margin-bottom: 5px; font-weight: 600; }
     .req { color: var(--danger); }
-    .opt { color: var(--muted); font-weight: 400; font-size: 11.5px; }
-    .err-msg { color: var(--danger); font-size: 12.5px; min-height: 18px; margin-bottom: 8px; }
+    .opt { color: #8c96a6; font-weight: 400; font-size: 11.5px; }
+    .reg-input {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #141820;
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+    .reg-input:focus { border-color: var(--gold-bright); }
+    .err-msg { color: var(--danger); font-size: 12.5px; min-height: 18px; margin: 4px 0 8px; }
+    .btn-continue {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--gold-bright);
+      color: #090b0f;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .reg-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: #8892a2;
+      line-height: 1.5;
+      max-width: 440px;
+      margin: 18px auto 0;
+    }
+    .reg-footer span { color: var(--gold-bright); text-decoration: underline; }
 
-    /* ================= EXISTING HOME / APP ================= */
+    /* ================= HOME / APP (VIDEO 2 FLOW) ================= */
     #screen-app { flex-direction: column; padding-bottom: 190px; }
     .app { width: 100%; max-width: 520px; margin: 0 auto; padding: 14px 14px 20px; }
 
@@ -215,16 +241,14 @@
     .box p { font-size: 13.5px; color: #dce7f3; line-height: 1.5; margin-bottom: 10px; }
     .btn-gold {
       background: var(--gold); color: #07111f; border: 0; border-radius: 10px;
-      padding: 11px 14px; font-weight: 700; font-size: 13.5px; cursor: pointer; width: 100%;
+      padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
     .input {
       width: 100%; padding: 11px 12px; border-radius: 10px;
       border: 1px solid rgba(255,255,255,0.18); background: #07111f;
-      color: var(--text); margin: 4px 0 8px; font-size: 14px; outline: none;
+      color: var(--text); margin: 8px 0 12px; font-size: 14px;
     }
-    .input:focus { border-color: var(--gold); }
 
-    /* Native-like Sheet / Modal */
     .sheet-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.68);
       display: none; align-items: flex-end; justify-content: center; z-index: 40;
@@ -242,7 +266,6 @@
       border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer;
     }
 
-    /* Bottom Dock */
     .bottom-dock {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       background: linear-gradient(to top, #07111f 72%, rgba(7,17,31,0));
@@ -274,80 +297,49 @@
   </style>
 </head>
 <body>
-  <!-- PAGE 1: SPLASH SCREEN (10 SECONDS) -->
+  <!-- SPLASH -->
   <section id="screen-splash" class="screen active">
-    <div class="deco-layer" aria-hidden="true">
-      <div class="deco-emoji" style="top:6%;left:7%;transform:rotate(-14deg);">📚</div>
-      <div class="deco-emoji" style="top:14%;right:8%;transform:rotate(18deg);">✒️</div>
-      <div class="deco-emoji" style="bottom:20%;left:6%;transform:rotate(12deg);">📖</div>
-      <div class="deco-emoji" style="bottom:14%;right:9%;transform:rotate(-16deg);">🖊️</div>
-      <div class="deco-emoji" style="top:46%;left:4%;transform:rotate(-8deg);">🛡️</div>
-      <div class="deco-emoji" style="top:52%;right:4%;transform:rotate(10deg);">🏦</div>
-
-      <div class="deco-item" style="top:9%;left:26%;transform:rotate(-8deg);">SSC</div>
-      <div class="deco-item" style="top:22%;left:11%;transform:rotate(9deg);">BANK</div>
-      <div class="deco-item" style="top:25%;right:12%;transform:rotate(-10deg);">UP POLICE</div>
-      <div class="deco-item" style="top:68%;left:14%;transform:rotate(-7deg);">POLICE</div>
-      <div class="deco-item" style="top:73%;right:16%;transform:rotate(8deg);">RAILWAY</div>
-      <div class="deco-item" style="bottom:8%;left:25%;transform:rotate(5deg);">STATE EXAM</div>
+    <div class="splash-logo-ring">
+      <img src="./icon-192.png" alt="PJ PLANET"
+           onload="this.nextElementSibling.style.display='none'"
+           onerror="this.style.display='none'" />
+      <span class="splash-fallback">PJ</span>
     </div>
-
-    <div class="splash-top-note">PJ PLANET • Official Preparation App</div>
-
-    <div class="splash-center">
-      <div class="logo-wrap">
-        <img src="./icon-192.png" alt="PJ PLANET Logo"
-             onload="this.nextElementSibling.style.display='none'"
-             onerror="this.style.display='none'" />
-        <span class="logo-fallback">PJ</span>
-      </div>
-
-      <h1 class="brand-big">PJ PLANET</h1>
-      <p class="greeting">
-        Namaste Aspirant! Har din ki mehnat, sahi strategy aur consistent practice ke saath apni selection ki taiyari shuru karein.
-      </p>
-
-      <div class="exam-blocks">
-        <div class="exam-block">SSC</div>
-        <div class="exam-block">RAILWAY</div>
-        <div class="exam-block">STATE EXAM</div>
-        <div class="exam-block">BANK</div>
-      </div>
-    </div>
-
-    <div class="splash-footer">
-      <div class="tagline-bottom">TRANSFORMING THINKERS INTO ACHIEVERS</div>
-      <div class="timer-row">
-        <span>Opening in <strong id="countdown">10</strong>s</span>
-        <button class="skip-btn" type="button" onclick="proceedAfterSplash()">Continue Now</button>
-      </div>
-    </div>
+    <div class="splash-brand">PJ PLANET</div>
+    <div class="splash-tag">Transforming Thinkers Into Achievers</div>
   </section>
 
-  <!-- FIRST-TIME REGISTRATION -->
+  <!-- REGISTRATION (FIRST-TIME USERS) -->
   <section id="screen-register" class="screen">
-    <form class="form-card" id="registerForm" onsubmit="handleRegister(event)" novalidate>
-      <h2>Student Registration</h2>
-      <p class="sub">First-time setup: Name mandatory hai, baaki details optional hain.</p>
+    <form class="reg-wrap" id="registerForm" onsubmit="handleRegister(event)" novalidate>
+      <div class="reg-logo">
+        <img src="./icon-192.png" alt="PJ PLANET"
+             onload="this.nextElementSibling.style.display='none'"
+             onerror="this.style.display='none'" />
+        <span class="splash-fallback">PJ</span>
+      </div>
+
+      <h1 class="reg-title">Welcome</h1>
+      <p class="reg-sub">Please enter your details to continue</p>
 
       <div class="field">
         <label for="regName">Name <span class="req">*</span></label>
-        <input class="input" id="regName" type="text" placeholder="Apna poora naam likhein" required />
+        <input class="reg-input" id="regName" type="text" placeholder="Enter your full name" required />
       </div>
 
       <div class="field">
         <label for="regAge">Age <span class="opt">(Optional)</span></label>
-        <input class="input" id="regAge" type="number" min="14" max="65" placeholder="e.g. 22" />
+        <input class="reg-input" id="regAge" type="number" min="14" max="65" placeholder="e.g. 22" />
       </div>
 
       <div class="field">
         <label for="regState">State <span class="opt">(Optional)</span></label>
-        <input class="input" id="regState" type="text" placeholder="e.g. Uttar Pradesh" />
+        <input class="reg-input" id="regState" type="text" placeholder="e.g. Uttar Pradesh" />
       </div>
 
       <div class="field">
         <label for="regExam">Which Exam Preparation <span class="opt">(Optional)</span></label>
-        <select class="input" id="regExam">
+        <select class="reg-input" id="regExam">
           <option value="">Select Exam (Optional)</option>
           <option value="SSC">SSC</option>
           <option value="RAILWAY">RAILWAY</option>
@@ -357,11 +349,15 @@
       </div>
 
       <div class="err-msg" id="regError"></div>
-      <button class="btn-gold" type="submit">Submit &amp; Open Home</button>
+      <button class="btn-continue" type="submit">Continue</button>
+
+      <p class="reg-footer">
+        By joining our app you are agreeing with our <span>Terms of Use</span> and <span>Privacy Policy</span>
+      </p>
     </form>
   </section>
 
-  <!-- EXISTING APP (HOME / SCHEDULE / PROFILE) -->
+  <!-- MAIN APP -->
   <section id="screen-app" class="screen">
     <div class="app">
       <header class="header">
@@ -412,7 +408,7 @@
       <section class="panel" id="panel-profile">
         <div class="box">
           <h2>Local Aspirant Profile</h2>
-          <p id="profileMetaText">Yeh details sirf tumhare phone/tablet mein save hoti hain (zero server cost).</p>
+          <p id="profileMetaText">Yeh naam sirf tumhare phone/tablet mein save hota hai (zero server cost).</p>
           <input class="input" id="profileInput" placeholder="Apna naam likho" />
           <button class="btn-gold" id="saveProfileBtn">Save Profile</button>
         </div>
@@ -452,13 +448,12 @@
       "file-clock": "🕒", "social-group": "📣"
     };
 
-    let remaining = 10;
-    let splashTimer = null;
-    let routed = false;
-
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
+      document.querySelector('meta[name="theme-color"]').setAttribute(
+        "content", id === "screen-splash" ? "#f5f3ea" : "#0b172a"
+      );
     }
 
     function getSavedProfile() {
@@ -559,21 +554,6 @@
       }
     }
 
-    function proceedAfterSplash() {
-      if (routed) return;
-      routed = true;
-      clearInterval(splashTimer);
-
-      const profile = getSavedProfile();
-      if (profile) {
-        showScreen("screen-app");
-        applyProfileName();
-        loadConfig();
-      } else {
-        showScreen("screen-register");
-      }
-    }
-
     function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById("regName").value.trim();
@@ -583,7 +563,7 @@
       const err = document.getElementById("regError");
 
       if (!name) {
-        err.textContent = "Kripya apna Name daalein (mandatory hai).";
+        err.textContent = "Please enter your Name to continue.";
         document.getElementById("regName").focus();
         return;
       }
@@ -615,13 +595,16 @@
     };
     document.querySelectorAll(".nav-item").forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
 
-    // Start 10-second Splash countdown
-    splashTimer = setInterval(() => {
-      remaining -= 1;
-      const el = document.getElementById("countdown");
-      if (el) el.textContent = String(Math.max(remaining, 0));
-      if (remaining <= 0) proceedAfterSplash();
-    }, 1000);
+    setTimeout(() => {
+      const profile = getSavedProfile();
+      if (profile) {
+        showScreen("screen-app");
+        applyProfileName();
+        loadConfig();
+      } else {
+        showScreen("screen-register");
+      }
+    }, 3000);
   </script>
 </body>
 </html>
