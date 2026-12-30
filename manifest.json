@@ -2,19 +2,19 @@
   "name": "PJ PLANET",
   "short_name": "PJ PLANET",
   "description": "PJ PLANET study app with offline cache and GitHub JSON sync.",
-  "start_url": "/PJ-PLANET-APP/",
-  "scope": "/PJ-PLANET-APP/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b172a",
   "theme_color": "#0b172a",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
